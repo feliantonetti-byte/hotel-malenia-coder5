@@ -1,0 +1,324 @@
+/* Tipografías y colores del Hotel Malenia */
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Lato:wght@400;700&family=Playfair+Display:wght@400;600;700&display=swap");
+
+:root {
+  --color-fondo: #f5efe3;
+  --color-superficie: #fffcf7;
+  --color-texto: #453d32;
+  --color-principal: #66745a;
+  --color-acento: #b87559;
+  --color-borde: #dccbb2;
+  --sombra-suave: 0 3px 12px rgb(69 61 50 / 8%);
+  --sombra-tarjeta: 0 10px 24px rgb(69 61 50 / 12%);
+  --radio-panel: 12px;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: "Lato", sans-serif;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+  padding: 0.5rem 5%;
+  background-color: var(--color-superficie);
+  border-bottom: 1px solid var(--color-borde);
+  box-shadow: var(--sombra-suave);
+}
+
+header .site-navbar {
+  min-height: 66px;
+  column-gap: clamp(1.5rem, 5vw, 4rem);
+}
+
+header .site-brand {
+  margin-right: 0;
+  color: var(--color-principal);
+  font-family: "Playfair Display", serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+header .site-brand:hover {
+  color: var(--color-acento);
+}
+
+header .site-logo {
+  flex-shrink: 0;
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+}
+
+header .site-toggler {
+  border-color: var(--color-principal);
+}
+
+header .site-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%2366745A' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+header .site-nav-collapse {
+  justify-content: flex-end;
+}
+
+header .site-nav-list {
+  gap: 0.5rem;
+}
+
+header .site-nav-link {
+  padding: 0.5rem 0.75rem;
+  color: var(--color-principal);
+  border-radius: 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  transition: color 180ms ease, background-color 180ms ease;
+}
+
+header .site-nav-link:hover,
+header .site-nav-link:focus-visible,
+header .site-nav-link.active {
+  color: var(--color-acento);
+  background-color: var(--color-fondo);
+}
+
+.page-content {
+  max-width: 1140px;
+  padding-top: 1.5rem;
+  padding-bottom: 2.5rem;
+}
+
+.section-panel,
+.galeria {
+  min-width: 0;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  margin-bottom: 1.5rem;
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-panel);
+}
+
+h1,
+h2 {
+  color: var(--color-principal);
+  font-family: "Playfair Display", serif;
+}
+
+h1 {
+  font-size: clamp(1.8rem, 4vw, 2.25rem);
+}
+
+h2 {
+  margin-bottom: 0.875rem;
+  font-size: clamp(1.6rem, 3vw, 1.9rem);
+  line-height: 1.2;
+}
+
+h3 {
+  margin-bottom: 0.6rem;
+  color: var(--color-acento);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.6rem;
+}
+
+h4 {
+  margin: 1rem 0 0.4rem;
+  color: var(--color-principal);
+}
+
+.section-panel p:last-child,
+.feature-card p:last-child {
+  margin-bottom: 0;
+}
+
+.section-panel img,
+.feature-card img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+}
+
+.section-panel > img {
+  width: 100%;
+  max-height: 380px;
+  margin-top: 1rem;
+  object-fit: cover;
+}
+
+.feature-card {
+  min-width: 0;
+  padding: 1.25rem;
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-panel);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.section-panel > .feature-card {
+  margin-top: 1rem;
+}
+
+.feature-card:hover,
+.feature-card:focus-within {
+  transform: translateY(-3px);
+  box-shadow: var(--sombra-tarjeta);
+}
+
+.page-content a {
+  color: var(--color-principal);
+}
+
+.page-content a:hover {
+  color: var(--color-acento);
+}
+
+.page-content ul {
+  padding-left: 1.4rem;
+  margin-bottom: 0.875rem;
+}
+
+.bienvenida {
+  display: grid;
+  grid-template-areas:
+    "titulo"
+    "texto"
+    "imagen";
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+}
+
+.bienvenida h2 {
+  grid-area: titulo;
+}
+
+.bienvenida-texto {
+  grid-area: texto;
+  min-width: 0;
+}
+
+.bienvenida > img {
+  grid-area: imagen;
+  width: 100%;
+  max-height: 380px;
+  object-fit: cover;
+}
+
+.tarjetas-servicios,
+.experiencias {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin-top: 1.125rem;
+}
+
+.galeria h2 {
+  margin-bottom: 1rem;
+}
+
+.galeria .gallery-carousel {
+  overflow: hidden;
+  background-color: var(--color-texto);
+  border-radius: 0.75rem;
+}
+
+.galeria .gallery-image {
+  width: 100%;
+  height: clamp(260px, 45vw, 520px);
+  object-fit: cover;
+  filter: brightness(0.78);
+}
+
+.galeria .gallery-caption {
+  text-shadow: 0 2px 10px rgb(0 0 0 / 60%);
+}
+
+.galeria .gallery-caption h3 {
+  color: var(--color-superficie);
+  font-family: "Playfair Display", serif;
+}
+
+footer {
+  padding: 1.5rem 5%;
+  background-color: var(--color-principal);
+  color: var(--color-superficie);
+  text-align: center;
+}
+
+footer h2 {
+  color: var(--color-superficie);
+}
+
+footer nav {
+  margin: 0.625rem 0;
+}
+
+footer nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+footer nav a {
+  color: var(--color-superficie);
+  text-decoration: none;
+}
+
+footer nav a:hover {
+  color: var(--color-texto);
+}
+
+footer p {
+  margin-bottom: 0.3rem;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--color-acento);
+  outline-offset: 3px;
+}
+
+@media (min-width: 768px) {
+  .bienvenida {
+    grid-template-areas:
+      "titulo titulo"
+      "texto imagen";
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.125rem 1.75rem;
+  }
+
+  .tarjetas-servicios,
+  .experiencias {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.125rem;
+  }
+}
+
+@media (max-width: 991.98px) {
+  header .site-nav-list {
+    padding-top: 0.75rem;
+  }
+
+  header .site-nav-link {
+    border-radius: 0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto;
+    transition-duration: 0.01ms;
+  }
+}
