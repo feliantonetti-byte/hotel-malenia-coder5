@@ -14,9 +14,22 @@ Sitio web del Hotel Malenia en Pinamar, desarrollado con HTML, CSS y Bootstrap 5
 - Servicios (`pages/Servicios.html`)
 - Contacto (`pages/Contactos.html`)
 
-## Estilos
+## Estilos con SCSS
 
-Los estilos personalizados están en `style/style.css`. La hoja usa variables CSS para centralizar la paleta, componentes con selectores propios y media queries para adaptar el diseño a pantallas pequeñas y grandes. Bootstrap aporta la navegación, el sistema de grilla y los componentes interactivos.
+`scss/main.scss` es el único punto de entrada. Organiza los estilos mediante `@use` y los partials de `utilities/`, `base/`, `layout/` y `components/`. El archivo `style/style.css` se genera con Sass y es el que cargan las páginas.
+
+Para instalar Sass y compilar los estilos desde la raíz del proyecto
+
+```bash
+npm install
+npm run build:css
+```
+
+También se puede compilar con Sass instalado globalmente
+
+```bash
+sass scss/main.scss style/style.css --style=expanded --no-source-map
+```
 ## Publicación
 
 Para publicar el sitio, elegí GitHub Pages con la rama `main` y la carpeta raíz (`/(root)`).
