@@ -1,0 +1,5 @@
+@use "../utilities/mixins" as m;
+
+button:focus-visible {
+  @include m.foco-visible;
+}

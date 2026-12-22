@@ -1,0 +1,29 @@
+@use "../utilities/variables" as v;
+
+.galeria {
+  h2 {
+    margin-bottom: 1rem;
+  }
+
+  .gallery-carousel {
+    overflow: hidden;
+    background-color: var(--color-texto);
+    border-radius: v.$radio-imagen;
+  }
+
+  .gallery-image {
+    width: 100%;
+    height: clamp(260px, 45vw, 520px);
+    object-fit: cover;
+    filter: brightness(0.78);
+  }
+
+  .gallery-caption {
+    text-shadow: v.$sombra-caption;
+
+    h3 {
+      color: var(--color-superficie);
+      font-family: v.$font-titulo;
+    }
+  }
+}
