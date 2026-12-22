@@ -1,0 +1,36 @@
+@use "../utilities/variables" as v;
+@use "../utilities/mixins" as m;
+
+:root {
+  --color-fondo: #{v.$color-fondo};
+  --color-superficie: #{v.$color-superficie};
+  --color-texto: #{v.$color-texto};
+  --color-principal: #{v.$color-principal};
+  --color-acento: #{v.$color-acento};
+  --color-borde: #{v.$color-borde};
+  --sombra-suave: #{v.$sombra-suave};
+  --sombra-tarjeta: #{v.$sombra-tarjeta};
+  --radio-panel: #{v.$radio-panel};
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: v.$font-texto;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+a:focus-visible {
+  @include m.foco-visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto;
+    transition-duration: 0.01ms;
+  }
+}
